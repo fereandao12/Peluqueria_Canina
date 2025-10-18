@@ -1,0 +1,46 @@
+﻿@model Peluqueria_Canina.Models.Dueño
+
+@{
+    ViewData["Title"] = "Eliminar Dueño";
+}
+
+<h2 class="text-danger">⚠️ ¿Estás seguro de que quieres eliminar a este dueño?</h2>
+<p>Esta acción no se puede deshacer.</p>
+
+<hr />
+
+<div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+
+<div class="card" style="max-width: 600px;">
+    <div class="card-header">
+        Detalles del Dueño
+    </div>
+    <div class="card-body">
+        <h5 class="card-title">@Model.Nombre</h5>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item"><strong>DNI:</strong> @Model.Dni</li>
+            <li class="list-group-item"><strong>Celular:</strong> @Model.Celular</li>
+            <li class="list-group-item">
+                <strong>Mascotas Registradas:</strong>
+                <span class="badge bg-primary rounded-pill">@Model.Mascota.Count</span>
+            </li>
+        </ul>
+    </div>
+    <div class="card-footer">
+
+        <form asp-action="Eliminar" method="post">
+
+            @* Enviamos el ID de forma oculta *@
+            <input type="hidden" asp-for="IdDuenio" />
+
+            <button type="submit" class="btn btn-danger">
+                <i class="bi bi-trash3-fill me-1"></i> Sí, Eliminar Permanentemente
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="bi bi-x-lg me-1"></i> Cancelar
+            </a>
+        </form>
+
+    </div>
+</div>

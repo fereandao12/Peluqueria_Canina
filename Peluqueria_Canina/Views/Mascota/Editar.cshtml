@@ -1,0 +1,112 @@
+﻿@model Peluqueria_Canina.Models.ViewModels.MascotaVm
+
+@{
+    ViewData["Title"] = "Editar Mascota";
+}
+
+<h2 class="mb-4">✏️ Editar Mascota</h2>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success" role="alert">
+        @TempData["Mensaje"]
+    </div>
+}
+
+<div class="card">
+    <div class="card-body">
+        <form asp-action="Editar" method="post" enctype="multipart/form-data">
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <!-- Id oculto -->
+            <input asp-for="IdMascota" type="hidden" />
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label asp-for="DuenioDni" class="form-label"></label>
+                    <input asp-for="DuenioDni" class="form-control" placeholder="Ingrese el DNI del dueño" />
+                    <span asp-validation-for="DuenioDni" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label asp-for="NombreMascota" class="form-label"></label>
+                    <input asp-for="NombreMascota" class="form-control" />
+                    <span asp-validation-for="NombreMascota" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Raza" class="form-label"></label>
+                    <input asp-for="Raza" class="form-control" />
+                    <span asp-validation-for="Raza" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Color" class="form-label"></label>
+                    <input asp-for="Color" class="form-control" />
+                    <span asp-validation-for="Color" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Alergico" class="form-label"></label>
+                    <select asp-for="Alergico" class="form-select">
+                        <option value="">-- Seleccione --</option>
+                        <option value="NO" selected="@(Model?.Alergico == "NO")">NO</option>
+                        <option value="SI" selected="@(Model?.Alergico == "SI")">SI</option>
+                    </select>
+                    <span asp-validation-for="Alergico" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label asp-for="AtencionEspecial" class="form-label"></label>
+                    <select asp-for="AtencionEspecial" class="form-select">
+                        <option value="">-- Seleccione --</option>
+                        <option value="NO" selected="@(Model?.AtencionEspecial == "NO")">NO</option>
+                        <option value="SI" selected="@(Model?.AtencionEspecial == "SI")">SI</option>
+                    </select>
+                    <span asp-validation-for="AtencionEspecial" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Observaciones" class="form-label"></label>
+                    <textarea asp-for="Observaciones" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="Observaciones" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Imagen actual</label>
+                    @if (!string.IsNullOrEmpty(Model?.ImagenActual))
+                    {
+                        <div class="mb-2">
+                            <img src="~/img/@Model.ImagenActual" alt="Imagen actual" style="max-width:180px; border-radius:6px;" />
+                        </div>
+                        <!-- mantengo el nombre de la imagen actual en un campo oculto por seguridad (opcional) -->
+                        <input asp-for="ImagenActual" type="hidden" />
+                    }
+                    else
+                    {
+                        <div class="mb-2 text-muted">No hay imagen</div>
+                    }
+
+                    <label for="ImagenFile" class="form-label">Cambiar foto (opcional)</label>
+                    <input class="form-control" type="file" name="ImagenFile" id="ImagenFile" />
+                    <small class="form-text text-muted">Sube una nueva foto solo si deseas reemplazar la actual.</small>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

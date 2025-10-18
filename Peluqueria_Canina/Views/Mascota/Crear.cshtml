@@ -1,0 +1,66 @@
+﻿@model Peluqueria_Canina.Models.ViewModels.MascotaVm
+
+
+<h2 class="mb-4">🐶 Registrar Nueva Mascota</h2>
+
+<div class="card">
+    <div class="card-body">
+        <form asp-action="Crear" method="post" enctype="multipart/form-data">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="DuenioDni" class="form-label"></label>
+                <input asp-for="DuenioDni" class="form-control" placeholder="Ingrese el DNI del dueño" />
+                <span asp-validation-for="DuenioDni" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="NombreMascota" class="form-label">Nombre</label>
+                <input asp-for="NombreMascota" class="form-control" />
+                <span asp-validation-for="NombreMascota" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Raza" class="form-label">Raza</label>
+                <input asp-for="Raza" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Color" class="form-label">Color</label>
+                <input asp-for="Color" class="form-control" />
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Alergico" class="form-label"></label>
+                    <select asp-for="Alergico" class="form-select">
+                        <option value="NO" selected>NO</option>
+                        <option value="SI">SI</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label asp-for="AtencionEspecial" class="form-label"></label>
+                <select asp-for="AtencionEspecial" class="form-select">
+                    <option value="NO" selected>NO</option>
+                    <option value="SI">SI</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="formFile" class="form-label">Foto de la Mascota</label>
+                <input class="form-control" type="file" name="ImagenFile" id="formFile">
+            </div>
+            
+            <div class="mb-3">
+                <label asp-for="Observaciones" class="form-label"></label>
+                <textarea asp-for="Observaciones" class="form-control" rows="3"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Guardar Mascota</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>

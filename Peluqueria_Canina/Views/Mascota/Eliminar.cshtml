@@ -1,0 +1,34 @@
+﻿@model Peluqueria_Canina.Models.Mascota
+
+@{
+    ViewData["Title"] = "Eliminar Mascota";
+}
+
+<h2 class="text-danger">⚠️ ¿Estás seguro de que quieres eliminar esta mascota?</h2>
+<h4 class="text-muted">Esta acción no se puede deshacer.</h4>
+
+<hr />
+
+<div class="card" style="max-width: 600px;">
+    <div class="card-body">
+        <h5 class="card-title">@Model.NombreMascota</h5>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item"><strong>Raza:</strong> @Model.Raza</li>
+            <li class="list-group-item"><strong>Color:</strong> @Model.Color</li>
+            <li class="list-group-item"><strong>Dueño:</strong> @Model.oDuenio.Nombre (@Model.oDuenio.Dni)</li>
+        </ul>
+    </div>
+    <div class="card-footer">
+
+        @* Este formulario envía la confirmación al método [HttpPost] *@
+        <form asp-action="Eliminar" method="post">
+
+            @* Enviamos el ID de forma oculta *@
+            <input type="hidden" asp-for="IdMascota" />
+
+            <button type="submit" class="btn btn-danger">Sí, Eliminar</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </form>
+
+    </div>
+</div>

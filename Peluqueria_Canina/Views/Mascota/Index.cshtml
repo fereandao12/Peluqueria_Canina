@@ -1,0 +1,66 @@
+﻿@model List<Peluqueria_Canina.Models.Mascota>
+
+<div class="container-fluid">
+    <div class="card">
+        <div class="card-header">
+            <h2>Lista de Mascotas</h2>
+        </div>
+        <div class="card-body">
+            <a class="btn btn-success btn-lg" asp-action="Crear" asp-controller="Mascota">Añadir</a>
+            <hr />
+            <div class="table-responsive">
+                <table class="table table-striped table-hover table-bordered align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th class="text-center" style="width: 15%;">Nombre</th>
+                            <th class="text-center" style="width: 10%;">Raza</th>
+                            <th class="text-center" style="width: 10%;">Color</th>
+                            <th class="text-center" style="width: 15%;">Dueño</th>
+                            <th class="text-center" style="width: 5%;">Alergias</th>
+                            <th class="text-center" style="width: 8%;">Atención Especial</th>
+                            <th class="text-center" style="width: 10%;">Imagen</th>
+                            <th class="text-center" style="width: 15%;">Observaciones</th>
+                            <th class="text-center" style="width: 12%;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var m in Model)
+                        {
+                            <tr>
+                                <td class="text-center">@m.NombreMascota</td>
+                                <td class="text-center">@m.Raza</td>
+                                <td class="text-center">@m.Color</td>
+                                <td class="text-center">@m.oDuenio.Nombre</td>
+                                <td class="text-center">@m.Alergico</td>
+                                <td class="text-center">@m.AtencionEspecial</td>
+                                <td class="text-center">
+                                    @if (!string.IsNullOrEmpty(m.Imagen))
+                                    {
+                                        <img src="~/img/@m.Imagen" alt="Foto de @m.NombreMascota" style="width: 90px; height: auto; border-radius: 5px;" />
+                                    }
+                                    else
+                                    {
+                                        <span>N/A</span>
+                                    }
+                                </td>
+                                <td>@m.Observaciones</td>
+                                <td class="text-center">
+                                    <div class="d-grid gap-2">
+                                        <a class="btn btn-primary btn-sm"
+                                           asp-action="Editar"
+                                           asp-controller="Mascota"
+                                           asp-route-idMascota="@m.IdMascota">Editar</a>
+                                        <a class="btn btn-danger btn-sm"
+                                           asp-action="Eliminar"
+                                           asp-controller="Mascota"
+                                           asp-route-idMascota="@m.IdMascota">Eliminar</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
